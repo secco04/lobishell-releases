@@ -31,6 +31,8 @@ This repository only holds the release files.
 
 - Log in with a password, a private key, a user certificate or a FIDO2 security key, including
   two-factor prompts.
+- Post-quantum key exchange (ML-KEM-768 with X25519) with every server that offers it, such as
+  OpenSSH 9.9 and later.
 - Reach hosts through jump hosts or a SOCKS5 proxy. Agent and X11 forwarding are supported.
 - Local, remote and dynamic (SOCKS5) port forwards keep running without an open terminal.
 - Port knocking before connecting, and Wake-on-LAN for hosts that are switched off.
@@ -39,7 +41,9 @@ This repository only holds the release files.
 
 - **Terminal:** split view, typing into all panes at once, a tmux session picker, optional session
   recording with replay.
-- **Files:** browse over SFTP, upload and download files, download whole folders, edit text files.
+- **Files:** browse over SFTP, upload and download files, download whole folders, edit text files. The
+  editor keeps a file's encoding and line endings, and a save that is cut off doesn't lose the old
+  version.
 - **Snippets:** save commands and run them by hand or every few minutes.
 - **Monitoring:** CPU, memory, disk and temperatures of Linux hosts over SSH.
 - **Network scan:** find hosts on your local network and save them as connections.
@@ -78,7 +82,8 @@ The interface is available in 12 languages.
 ### Current limits
 
 - **RDP:** no sound in a tab. The system's own RDP client plays it.
-- **Mosh:** no predictive echo, and no jump hosts or SOCKS5 proxy.
+- **Mosh:** a jump host or SOCKS5 proxy only carries the sign-in. The session itself is UDP and has to
+  reach the host directly.
 - **File browser:** whole folders can be downloaded but not uploaded, and only empty folders can be
   deleted.
 - **Sync:** the Password Safe is not synced.
